@@ -34,9 +34,9 @@
   <img src="logo.png" alt="">
   <h1>AKAyvid</h1>
   <p>For Android phones and tablets</p>
-  <a class="get" id="get" href="https://github.com/abukaiser/AKAyvid-releases/releases/latest">Download the App</a>
-  <p id="version" aria-live="polite"></p>
-  <p id="old" hidden>Doesn't install? <a id="get32" href="https://github.com/abukaiser/AKAyvid-releases/releases/latest">Version for old phones</a></p>
+  <a class="get" id="get" href="https://github.com/abukaiser/AKAyvid-releases/releases/download/v1.8.3/AKAyvid-1.8.3-arm64-v8a.apk">Download the App</a>
+  <p id="version" aria-live="polite">Version 1.8.3 · 61 MB</p>
+  <p id="old">Doesn't install? <a id="get32" href="https://github.com/abukaiser/AKAyvid-releases/releases/download/v1.8.3/AKAyvid-1.8.3-armeabi-v7a.apk">Version for old phones</a></p>
   <ol>
     <li>Tap <b>Download the App</b>.</li>
     <li>When it has downloaded, open the file.</li>
@@ -44,7 +44,8 @@
   </ol>
 </main>
 <script>
-  // The button leads straight to the newest APK. Without an answer it opens the release's page instead.
+  // The links above already work. GitHub says if there is a newer version by now; it answers only 60 times an hour
+  // per network, which phones on mobile data share, so without an answer the links stay: the app updates itself later.
   fetch("https://api.github.com/repos/abukaiser/AKAyvid-releases/releases/latest")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (release) {
@@ -55,12 +56,9 @@
       document.getElementById("version").textContent = "Version " + release.tag_name.replace(/^v/, "") + " · " + Math.round(apk.size / 1048576) + " MB";
       if (old) {
         document.getElementById("get32").href = old.browser_download_url;
-        document.getElementById("old").hidden = false;
       }
     })
-    .catch(function () {
-      document.getElementById("version").textContent = "On the next page, tap the file that ends in arm64-v8a.apk";
-    });
+    .catch(function () {});
 </script>
 </body>
 </html>
